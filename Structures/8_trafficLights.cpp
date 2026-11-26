@@ -6,9 +6,9 @@ enum TrafficLight{
     Green
 };
 
-void get_action(TrafficLight trafficLight){
+void get_action(TrafficLight light){
 
-    switch(trafficLight){
+    switch(light){
         case Red:
             std::cout <<"Stop!";
             break;
@@ -21,8 +21,8 @@ void get_action(TrafficLight trafficLight){
     }
 }
 int main(){
-    TrafficLight trafficLight { Red };
-    get_action(trafficLight);
+    TrafficLight current_light { Red };
+    get_action(current_light);
 
     return 0;
 }
