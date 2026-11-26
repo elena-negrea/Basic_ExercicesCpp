@@ -1,6 +1,6 @@
 #include <iostream>
 
-enum Days_week {
+enum Day {
     MONDAY, //0
     TUESDAY , //1
     WEDNESDAY, //2
@@ -13,12 +13,15 @@ enum Days_week {
 int main(){
     
     //enum Days_week myVar; //adeclaration
-    Days_week myVar = TUESDAY;
+    Day today = TUESDAY;
 
-    std::cout << myVar << std::endl; //outtput  : 1
+    std::cout << "The integer value of Wednesday is: ";
+    // Cast the enum variable to an int to print its underlying value
+    std::cout << static_cast<int>(today) << std::endl;
 
-    myVar = SUNDAY;
-    switch (myVar){
+    today = SUNDAY;
+    
+    switch (today){
         case MONDAY:
             std::cout<<"MONDAY";
             break;
@@ -35,6 +38,7 @@ int main(){
             std::cout<<"CLOSED";
             break;
     }
+
 
     return 0;
 
