@@ -1,6 +1,6 @@
 #include <iostream>
 
-enum TrafficLight{
+enum class TrafficLight{//Scoped enumeration
     Red,
     Yellow,
     Green
@@ -9,13 +9,13 @@ enum TrafficLight{
 void get_action(TrafficLight light){
 
     switch(light){
-        case Red:
+        case TrafficLight::Red: //Scope resolution
             std::cout <<"\nStop!";
             break;
-        case Yellow:
+        case TrafficLight::Yellow:
             std::cout <<"\nPrepare to stop!";
             break;
-        case Green:
+        case TrafficLight::Green:
             std::cout <<"\nGo!";
             break;
     }
@@ -45,8 +45,11 @@ int main(){
     int input;
 
     read_input(input);
-    TrafficLight currentLight { static_cast<TrafficLight>(input) };//// Initialize currentLight with the converted value
+    TrafficLight currentLight { static_cast<TrafficLight>(input) };//Explicit type conversion
     get_action(currentLight);
+
+    TrafficLight testLight = TrafficLight::Red;
+    get_action(testLight);
 
     return 0;
 }
