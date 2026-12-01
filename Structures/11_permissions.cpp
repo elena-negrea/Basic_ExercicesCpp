@@ -9,11 +9,11 @@ enum Permissions{
 
 int main(){
     //Cpmbine READ and WRITE permissions using bitwise or
-    int user_permission = READ | WRITE;
+    int user_permission = READ | WRITE; //011 = 3 user has permissions for read and write
     std::cout<< "User permission value: " << user_permission << std::endl;
 
     //check if WRITE permission is set using bitwise AND
-    if(user_permission & WRITE){
+    if(user_permission & WRITE){// 011 & 010 = 010 true
         std::cout<<"CHECK: WRITE permission is SET." << std::endl;
     }
     else{
