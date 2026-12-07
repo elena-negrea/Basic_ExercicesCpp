@@ -1,15 +1,10 @@
 #include <iostream>
 
 int main(){
-    int data[] ={10, 20, 30, 40, 50};
+    int scores[] ={85, 90, 78, 95, 88};
+    int* score_ptr = scores;
 
-    int* data_ptr = data;
-    int nr_elements = sizeof(data[nr_elements]);
+    std::cout <<"the value of the third element is: " << *(score_ptr + 2);
 
-    std::cout << "Elements using pointer increment: ";
-    for(int i =0; i < nr_elements; i++){
-        std::cout << *data_ptr << ", ";
-        data_ptr++;
-    }
     return 0;
 }
