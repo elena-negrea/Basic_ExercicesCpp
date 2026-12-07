@@ -1,18 +1,16 @@
 #include <iostream>
 
+void increment_value(int* x){
+    *x += 10;
+}
+
+
 int main(){
-    int* safe_ptr = nullptr;
+
     int x = 10;
-
-    if (safe_ptr == nullptr){//true
-        std::cout << "Pointer is null, cannot dereference" << std::endl;
-        safe_ptr = &x;
-    }
-
-    if (safe_ptr != nullptr){//true
-        std::cout << "Pointer is now valid. Dereferenced value: "
-                  << *safe_ptr << std::endl;
-    }
+    std::cout << "Value before: " << x << std::endl ;
+    increment_value(&x);
+    std::cout << "Value after: " << x;
 
     return 0;
 }
